@@ -158,7 +158,7 @@ public class MainActivity extends Activity {
         metric(box,"Not following back",subtract(g,f));metric(box,"You don't follow back",subtract(f,g));
         if(previous!=null){metric(box,"New followers",subtract(f,old));metric(box,"Possible unfollowers",subtract(old,f));}
         else box.addView(text("New followers and possible unfollowers appear after your second successful sync.",13,MUTED));
-        box.addView(text("Snapshots · "+h.length,17,FG));
+        box.addView(text("Snapshots · "+h.length(),17,FG));
         for(int i=0;i<h.length();i++){final int which=i;Button b=button(new Date(h.optJSONObject(i).optLong("at")).toString(),false);b.setOnClickListener(v->{while(box.getChildCount()>1)box.removeViewAt(1);renderSnapshot(box,h,which);});box.addView(b);}
         Button clear=button("Clear saved account history",false);clear.setOnClickListener(v->new AlertDialog.Builder(this).setMessage("Delete local snapshots for @"+account+"?").setNegativeButton("Cancel",null).setPositiveButton("Delete",(d,w)->{prefs.edit().remove("history:"+account).apply();showDashboard();}).show());box.addView(clear);
         box.addView(text("Missing usernames can reflect renames, deleted accounts, or incomplete capture. Results are not API verified.",12,MUTED));
