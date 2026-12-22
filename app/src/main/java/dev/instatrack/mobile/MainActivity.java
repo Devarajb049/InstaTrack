@@ -104,8 +104,8 @@ public class MainActivity extends Activity {
         super.onRequestPermissionsResult(code,permissions,grants);
         if(code==72&&grants.length>0&&grants[0]==0){Reminder.set(this,true);if(dashboard)showDashboard();}
     }
-    @Override public void onCreate(Bundle b){
-        super.onCreate(b);
+    @Override public void onCreate(Bundle savedInstanceState){
+        super.onCreate(savedInstanceState);
         prefs=getSharedPreferences("snapshots",MODE_PRIVATE);
         account=prefs.getString("lastAccount","");
         LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(BG);
